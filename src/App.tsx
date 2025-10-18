@@ -52,8 +52,7 @@ const App: React.FC = () => {
             // 3. Set data
             setWeather(weatherData);
         } catch (err) {
-            setError("City not found or unable to fetch weather.");
-            console.error(err);
+            setError(err instanceof Error ? err.message : "An unexpected error occurred");
             setWeather(null);
         } finally {
             setLoading(false);
@@ -66,7 +65,6 @@ const App: React.FC = () => {
             <AppContainer>
                 <h1>🌤 Weather App</h1>
                 <SearchBar city={city} setCity={setCity} onSearch={fetchWeather}/>
-
                 {loading && <Loader/>}
                 {error && <ErrorMessage message={error}/>}
                 {weather && <WeatherCard weather={weather}/>}
